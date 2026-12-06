@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1-on-1 Interview – SAHARO</title>
+  <meta name="theme-color" content="#0A3C3F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="fp-top">
+  <a href="index.html"><img id="fp-logo" alt="SAHARO"></a>
+  <a class="fp-home" href="index.html">&larr; Home</a>
+</header>
+
+<section class="cg-hero">
+  <div class="cg-wrap cg-solo">
+    <div class="cg-intro">
+      <h1>1-on-1 Interview</h1>
+      <p>Expert इस Form को Student से बातचीत करके भरेंगे। Student का वही Gmail डालें जो PCA Form में दिया था।</p>
+    </div>
+  </div>
+</section>
+
+<main class="cg-wrap fp-body">
+  <form id="f" novalidate>
+    <div class="cg-form">
+      <h2>Student &amp; Expert</h2>
+      <div class="cg-grid">
+        <label>Student Gmail *<input name="gmail" type="email" autocomplete="off" placeholder="Student ka Gmail"></label>
+        <label>Select Expert *<select name="expert" id="expert"><option value="">Select Expert</option></select></label>
+      </div>
+    </div>
+
+    <div class="cg-form">
+      <h2>पसंद और ताकत (Natural Strength)</h2>
+      <div class="cg-grid" id="s-strength"></div>
+    </div>
+
+    <div class="cg-form">
+      <h2>Career Direction &amp; Resources</h2>
+      <div class="cg-grid" id="s-career"></div>
+    </div>
+
+    <div class="cg-form">
+      <h2>Submit</h2>
+      <p class="fp-msg" id="msg" role="status"></p>
+      <button class="cg-submit" id="btn" type="submit">Submit</button>
+    </div>
+    <input class="fp-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  </form>
+
+  <div class="cg-form" id="done" hidden>
+    <h2>धन्यवाद!</h2>
+    <p class="fp-done">Interview save हो गया है। PCA और Interview की Final Report आपके Gmail पर भेज दी गई है।</p>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var SKILL = "5. मौजूदा स्किल और मैथ्स/टेक पकड़ – ";
+  var STRENGTH = [
+    { q: "1. बचपन से शौक: \"जब आप 10 से 15 साल के थे, तो बिना किसी के कहे आप कौन-सा काम घंटों करते थे?\"" },
+    { q: "2. लोगों का भरोसा: \"आपके दोस्त या परिवार वाले किस काम के लिए हमेशा आपकी मदद मांगते हैं?\"" },
+    { q: "3. Flow State: \"कौन-सा काम करते समय आपको समय का पता ही नहीं चलता?\"" },
+    { q: "4. समस्या समाधान: \"अगर पैसों की चिंता न हो, तो आप दुनिया या समाज की कौन-सी एक समस्या ठीक करना चाहेंगे?\"" },
+    { q: SKILL + "क्या आपके पास पहले से कोई स्किल/अनुभव है?" },
+    { q: SKILL + "कंप्यूटर-AI (Tech Comfort)" },
+    { q: SKILL + "गणित (Maths/Calculation) में आपकी पकड़ कैसी है?" }
+  ];
+  var CAREER = [
+    { q: "1. Career Preference: आप किस प्रकार के करियर या कार्यक्षेत्र में आगे बढ़ना पसंद करते हैं?", h: "Private Job / Freelancing–Self-Employed / Business–Startup" },
+    { q: "2. Work Environment: काम करने का पसंदीदा माहौल?", h: "Remote (घर से) / Office / Hybrid / Field" },
+    { q: "3. परिवारिक आर्थिक दबाव: परिवार की तरफ से कमाने का दबाव (1 से 5 स्केल)", h: "1 = कोई दबाव नहीं … 5 = तुरंत कमाना जरूरी है" },
+    { q: "4. निवेश क्षमता (Budget): अगर कोई व्यवसाय या नई स्किल शुरू करनी हो, तो आप/घर वाले कितना निवेश कर सकते हैं?" },
+    { q: "5. जमीन/व्यवसाय: \"क्या परिवार के पास गांव में खेती की जमीन या कोई पारिवारिक व्यापार उपलब्ध है?\"" }
+  ];
+  var SECTIONS = [
+    { id: "strength", name: "पसंद और ताकत (Natural Strength)", list: STRENGTH },
+    { id: "career", name: "Career Direction & Resources", list: CAREER }
+  ];
+
+  $("fp-logo").src = img("branding.logo");
+  (typeof EXPERTS !== "undefined" ? EXPERTS : []).forEach(function (m) { $("expert").add(new Option(m, m)); });
+
+  SECTIONS.forEach(function (s) {
+    $("s-" + s.id).innerHTML = s.list.map(function (x, i) {
+      return '<label class="fp-wide">' + x.q + '<textarea rows="3" data-s="' + s.id + '" data-i="' + i + '" placeholder="' + (x.h || "Answer likhein") + '"></textarea></label>';
+    }).join("");
+  });
+
+  var f = $("f"), msg = $("msg"), btn = $("btn");
+  function fail(text, el) {
+    msg.textContent = text; msg.className = "fp-msg";
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); if (el.focus) el.focus({ preventScroll: true }); }
+  }
+
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var gmail = f.elements.gmail.value.trim(), expert = f.elements.expert.value;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(gmail)) return fail("Student का Gmail सही डालें।", f.elements.gmail);
+    if (!expert) return fail("Expert चुनें।", f.elements.expert);
+    var answers = [];
+    for (var n = 0; n < SECTIONS.length; n++) {
+      var s = SECTIONS[n];
+      for (var i = 0; i < s.list.length; i++) {
+        var t = f.querySelector('textarea[data-s="' + s.id + '"][data-i="' + i + '"]');
+        if (!t.value.trim()) return fail("कृपया सभी सवालों के जवाब भरें।", t);
+        answers.push({ s: s.name, q: s.list[i].q, a: t.value.trim() });
+      }
+    }
+    if (typeof FORM_API === "undefined" || !FORM_API) return fail("Form अभी active नहीं है। कृपया बाद में कोशिश करें।");
+
+    btn.disabled = true; msg.textContent = "Submit हो रहा है…"; msg.className = "fp-msg ok";
+    fetch(FORM_API, { method: "POST", body: JSON.stringify({ type: "interview", website: f.elements.website.value, gmail: gmail, expert: expert, answers: answers }) })
+      .then(function (res) { return res.json(); })
+      .then(function (res) {
+        if (res.ok) { f.hidden = true; $("done").hidden = false; window.scrollTo(0, 0); }
+        else fail(res.error || "कुछ गड़बड़ हुई, दोबारा कोशिश करें।");
+      })
+      .catch(function () { fail("Network की समस्या है, दोबारा कोशिश करें।"); })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
