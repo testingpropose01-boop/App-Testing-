@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCA Form – SAHARO</title>
+  <meta name="theme-color" content="#0A3C3F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="fp-top">
+  <a href="index.html"><img id="fp-logo" alt="SAHARO"></a>
+  <a class="fp-home" href="index.html">&larr; Home</a>
+</header>
+
+<section class="cg-hero">
+  <div class="cg-wrap cg-solo">
+    <div class="cg-intro">
+      <h1>PCA Form</h1>
+      <p>Pre-Counselling Assessment: अपने बारे में सही और ईमानदार जवाब दें। कोई भी जवाब सही या गलत नहीं होता।</p>
+    </div>
+  </div>
+</section>
+
+<main class="cg-wrap fp-body">
+  <form id="f" novalidate>
+    <div class="cg-form">
+      <h2>1. Basic Profile</h2>
+      <div class="cg-grid">
+        <label>Name *<input name="name" type="text" autocomplete="name" placeholder="Enter your name"></label>
+        <label>WhatsApp No. *<input name="whatsapp" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="Enter 10-digit mobile"></label>
+        <label>Gmail *<input name="gmail" type="email" autocomplete="email" placeholder="Enter your Gmail"></label>
+        <label>Age *<input name="age" type="number" inputmode="numeric" min="10" max="80" placeholder="Enter your age"></label>
+        <label>Gender *<select name="gender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+        <label>Qualification *<input name="qualification" type="text" placeholder="जैसे: B.A., B.Ed., 12th"></label>
+        <label class="fp-wide">Permanent Address *<textarea name="permanent" rows="1" placeholder="Permanent address"></textarea></label>
+        <label class="fp-wide">Current Address *<textarea name="current" rows="1" placeholder="Current address"></textarea></label>
+        <label class="fp-wide">Government job preparation history? *<textarea name="govtPrep" rows="1" placeholder="कौन-सी परीक्षा, कितने साल, कितने attempts (नहीं की हो तो &quot;नहीं&quot; लिखें)"></textarea></label>
+        <label>निवेश क्षमता (Investment Capacity) *<input name="investment" type="text" placeholder="जैसे: ₹2 लाख"></label>
+        <label>Select Expert *<select name="expert" id="expert"><option value="">Select Expert</option></select></label>
+      </div>
+    </div>
+
+    <div class="cg-form">
+      <h2>2. Career Interest (18 Questions)</h2>
+      <div class="fp-qs" id="s-riasec"></div>
+    </div>
+
+    <div class="cg-form">
+      <h2>3. Personality (20 Questions)</h2>
+      <div class="fp-qs" id="s-big5"></div>
+    </div>
+
+    <div class="cg-form">
+      <h2>4. Work Values (6 Questions)</h2>
+      <div class="fp-qs" id="s-values"></div>
+    </div>
+
+    <p class="fp-msg" id="msg" role="status"></p>
+    <button class="cg-submit" id="btn" type="submit">Submit</button>
+    <input class="fp-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  </form>
+
+  <div class="cg-form" id="done" hidden>
+    <h2>धन्यवाद!</h2>
+    <p class="fp-done">आपका PCA Form submit हो गया है। अगले चरण (1-on-1 Interview) की जानकारी आपका Expert आपको देगा।</p>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  var RIASEC = [
+    "क्या आपको मशीनों, गाड़ियों या इलेक्ट्रॉनिक उपकरणों को ठीक करना या उनके पुर्जे जोड़ना पसंद है?",
+    "क्या आपको लकड़ी, धातु या अन्य material से चीजें बनाना या assemble करना पसंद है?",
+    "क्या आपको बाहर/field में practical और physical काम करना, desk पर बैठकर काम करने से ज्यादा पसंद है?",
+    "क्या आपको किसी जटिल समस्या के पीछे का वैज्ञानिक या तार्किक कारण (Logical Reason) ढूँढना अच्छा लगता है?",
+    "क्या आपको data, research या mathematical/logical problems का analysis करना पसंद है?",
+    "क्या आप किसी विषय की गहराई में जाकर नई जानकारी या तथ्य खोजना पसंद करते हैं?",
+    "क्या आपको बिना किसी सख्त नियमों के अपनी कल्पना से कुछ नया बनाना पसंद है? (जैसे लिखना, पेंटिंग, music या design)",
+    "क्या आप अपने विचारों और भावनाओं को कला या किसी creative medium के जरिए व्यक्त करना पसंद करते हैं?",
+    "क्या आपको नए और अलग तरीके से सोचना पसंद है, और एक जैसा रूटीन काम जल्दी उबाऊ लगता है?",
+    "क्या आपको दूसरों की समस्याएँ सुनना, उन्हें समझना या उनकी व्यक्तिगत मदद करना संतुष्टि देता है?",
+    "क्या आपको लोगों को कुछ सिखाना, training देना या guide करना पसंद है?",
+    "क्या आपको टीम में रहकर काम करना और लोगों के साथ अच्छे संबंध बनाना पसंद है?",
+    "क्या आपको किसी project की leadership करना और लोगों को अपने विचारों से प्रभावित/राजी करना पसंद है?",
+    "क्या आपको business ideas पर काम करना, risk लेना और किसी product/service को बेचने में मज़ा आता है?",
+    "क्या आपको नए business opportunities पहचानना और उन्हें income में बदलने की कोशिश करना पसंद है?",
+    "क्या आपको डेटा, फाइलों या रिकॉर्ड्स को व्यवस्थित (organized) तरीके से रखना पसंद है?",
+    "क्या आपको स्पष्ट नियम, निर्देश और तय process के अनुसार काम करना आसान लगता है?",
+    "क्या आपको काम में छोटी-छोटी details check करना और गलतियाँ ढूँढकर सुधारना पसंद है?"
+  ];
+  var BIG5 = [
+    "मुझे नए अनुभवों, तरीकों और रास्तों को explore करना अच्छा लगता है।",
+    "मैं पारंपरिक पीढ़ीगत सोच से हटकर अलग नज़रिए से सोचने की कोशिश करता/करती हूँ।",
+    "मुझे जटिल समस्याओं को हल करने के लिए नए और creative तरीके अपनाना पसंद है।",
+    "मुझे कला, दर्शन या वैचारिक (abstract) विषयों पर सोचना और चर्चा करना अच्छा लगता है।",
+    "मैं अपने बनाए हुए plan को नियमित रूप से पूरा करता हूं, उसे बीच में नहीं छोड़ता।",
+    "मैं किसी काम की जिम्मेदारी लेने के बाद उसे पूरा करने पर ही फोकस रहता/रहती हूँ।",
+    "मुझे अपना काम व्यवस्थित और साफ-सुथरे तरीके से करना पसंद है।",
+    "अगर कोई काम मुश्किल या उबाऊ हो, तब भी मैं उसे पूरा करने की कोशिश करता/करती हूँ।",
+    "मुझे कार्यस्थल पर टीम के सदस्यों के साथ खुलकर बातचीत करना और घुलना-मिलना पसंद है।",
+    "मुझे नए लोगों से बातचीत शुरू करना और नेटवर्क बनाना आसान लगता है।",
+    "ग्रुप डिस्कशन या पब्लिक स्पीकिंग में मुझे अपने विचार रखने में झिझक कम होती है।",
+    "अकेले बंद कमरे में काम करने की तुलना में, लोगों से घिरे माहौल में काम करना मुझे अधिक ऊर्जा देता है।",
+    "मैं दूसरों की भावनाओं और जरूरतों को समझकर उनकी मदद करने की कोशिश करता हूँ।",
+    "मुझे दूसरों के साथ मिल-जुलकर काम करना पसंद है और मैं टीम के लक्ष्यों को महत्व देता हूँ।",
+    "मुझे लोगों पर आसानी से भरोसा हो जाता है।",
+    "टकराव की स्थिति में मैं अक्सर बहस बढ़ाने के बजाय अपनी बात छोड़कर समझौता करना पसंद करता हूँ।",
+    "जब एक साथ कई जरूरी काम या भारी दबाव हो, तब भी मैं बिना घबराए एक-एक करके काम कर पाता हूँ।",
+    "कई बार कोशिश करने के बाद भी काम न बने, तो भी मैं चिड़चिड़ा या frustrated होने के बजाय शांत रहता हूँ।",
+    "जब मेरे काम में गलती निकलती है या कोई मेरी आलोचना करता है, तो मैं लंबे समय तक उसी बात में उलझा रहता हूँ।",
+    "दिन में कई बार मेरा mood ऊपर-नीचे (mood swings) होता रहता है।"
+  ];
+  var VALUES = [
+    "मेरे लिए नौकरी की सुरक्षा और एक स्थिर, तनाव-मुक्त रूटीन ज़्यादा ज़रूरी है, बजाय risk उठाकर ज्यादा income और तेज growth पाने के।",
+    "मुझे ऐसा काम पसंद है जिसमें मैं खुद निर्णय ले सकूँ, अपने तरीके से काम कर सकूँ और लगातार निगरानी भी न हो।",
+    "मेरे लिए काम और निजी जीवन के बीच संतुलन सबसे ज़रूरी है, भले ही growth धीमी हो।",
+    "मुझे ऐसा काम पसंद है जिसमें तेज़ growth, नई ज़िम्मेदारियाँ और लगातार नई skills सीखने का मौका मिले।",
+    "मुझे ऐसा काम पसंद है जिससे समाज या दूसरों को सीधा फायदा हो, भले ही आर्थिक लाभ सामान्य हो।",
+    "मुझे ऐसा career पसंद है जिसमें मुझे लोगों के बीच पहचान और लोकप्रियता मिले।"
+  ];
+
+  $("fp-logo").src = img("branding.logo");
+  (typeof EXPERTS !== "undefined" ? EXPERTS : []).forEach(function (m) { $("expert").add(new Option(m, m)); });
+
+  var LABELS = ["बिल्कुल नहीं", "कुछ हद तक", "तटस्थ", "काफी हद तक", "बिल्कुल सहमत"];
+  function scale(id, list) {
+    $("s-" + id).innerHTML = list.map(function (q, i) {
+      var dots = [1, 2, 3, 4, 5].map(function (v) {
+        return '<label><input type="radio" name="' + id + i + '" value="' + v + '"><span>' + v + ". " + LABELS[v - 1] + '</span></label>';
+      }).join("");
+      return '<div class="fp-q" id="q-' + id + i + '"><p>' + (i + 1) + ". " + q + '</p><div class="fp-scale">' + dots + "</div></div>";
+    }).join("");
+  }
+  scale("riasec", RIASEC); scale("big5", BIG5); scale("values", VALUES);
+
+  var f = $("f"), msg = $("msg"), btn = $("btn");
+  function grow(t) { t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; } /* 1 line se shuru, 2 line tak badhta hai */
+  f.querySelectorAll("textarea").forEach(function (t) { t.addEventListener("input", function () { grow(t); }); });
+  function fail(text, el) {
+    msg.textContent = text; msg.className = "fp-msg";
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); if (el.focus) el.focus({ preventScroll: true }); }
+  }
+  function ratings(id, list) {
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var c = f.querySelector('input[name="' + id + i + '"]:checked');
+      if (!c) return { miss: $("q-" + id + i) };
+      out.push({ q: list[i], a: +c.value });
+    }
+    return { list: out };
+  }
+
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = function (n) { return f.elements[n].value.trim(); };
+    var labels = { name: "Name", whatsapp: "WhatsApp No.", gmail: "Gmail", age: "Age", gender: "Gender", qualification: "Qualification", permanent: "Permanent Address", current: "Current Address", govtPrep: "Government job preparation history", investment: "निवेश क्षमता", expert: "Expert" };
+    for (var k in labels) if (!v(k)) return fail(labels[k] + " भरना ज़रूरी है।", f.elements[k]);
+    if (!/^[6-9]\d{9}$/.test(v("whatsapp"))) return fail("WhatsApp No. सही 10 अंकों का डालें।", f.elements.whatsapp);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("gmail"))) return fail("Gmail सही डालें।", f.elements.gmail);
+    var r = ratings("riasec", RIASEC), b = ratings("big5", BIG5), w = ratings("values", VALUES);
+    var miss = r.miss || b.miss || w.miss;
+    if (miss) return fail("कृपया सभी सवालों के जवाब दें।", miss);
+    if (typeof FORM_API === "undefined" || !FORM_API) return fail("Form अभी active नहीं है। कृपया बाद में कोशिश करें।");
+
+    var payload = {
+      type: "pca", website: f.elements.website.value, gmail: v("gmail"), expert: v("expert"),
+      profile: { name: v("name"), whatsapp: v("whatsapp"), age: v("age"), gender: v("gender"), permanent: v("permanent"), current: v("current"), qualification: v("qualification"), govtPrep: v("govtPrep"), investment: v("investment") },
+      riasec: r.list, big5: b.list, values: w.list
+    };
+    btn.disabled = true; msg.textContent = "Submit हो रहा है…"; msg.className = "fp-msg ok";
+    fetch(FORM_API, { method: "POST", body: JSON.stringify(payload) })
+      .then(function (res) { return res.json(); })
+      .then(function (res) {
+        if (res.ok) { f.hidden = true; $("done").hidden = false; window.scrollTo(0, 0); }
+        else fail(res.error || "कुछ गड़बड़ हुई, दोबारा कोशिश करें।");
+      })
+      .catch(function () { fail("Network की समस्या है, दोबारा कोशिश करें।"); })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
